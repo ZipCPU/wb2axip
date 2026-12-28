@@ -202,7 +202,9 @@ module	axil2apb #(
 	// write_grant -- alternates
 	// {{{
 	always @(posedge S_AXI_ACLK)
-	if (apb_idle)
+	if (!S_AXI_ARESETN)
+		write_grant <= 1'b0;
+	else if (apb_idle)
 	begin
 		if (axil_write_ready)
 			write_grant <= 1'b0;
