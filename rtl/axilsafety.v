@@ -962,7 +962,7 @@ module axilsafety #(
 
 			initial reset_counter = OPT_MIN_RESET-1;
 			initial	r_min_reset = 1'b0;
-			always @(posedge S_AXI_ARESETN)
+			always @(posedge S_AXI_ACLK)
 			if (M_AXI_ARESETN)
 			begin
 				reset_counter <= OPT_MIN_RESET-1;
